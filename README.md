@@ -98,32 +98,32 @@ docker-compose exec api python manage.py createsuperuser
 
 1. Install uv (if not using Docker):
 ```bash
-pip install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh   # or: pipx install uv
 ```
 
-2. Install dependencies:
+2. Install dependencies (creates `.venv` with the dev tools):
 ```bash
-uv pip install -e ".[dev]"
+uv sync
 ```
 
 3. Set up pre-commit hooks:
 ```bash
-pre-commit install
+uv run pre-commit install
 ```
 
 4. Run migrations:
 ```bash
-python manage.py migrate
+uv run python manage.py migrate
 ```
 
 5. Create a superuser:
 ```bash
-python manage.py createsuperuser
+uv run python manage.py createsuperuser
 ```
 
 6. Run the development server:
 ```bash
-python manage.py runserver
+uv run python manage.py runserver
 ```
 
 ### Running Tests
@@ -158,7 +158,7 @@ docker-compose exec api mypy .
 
 Or use pre-commit:
 ```bash
-pre-commit run --all-files
+uv run pre-commit run --all-files
 ```
 
 ### Database Migrations
