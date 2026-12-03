@@ -8,7 +8,7 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-from projects.lucy.apps.core.models import TimeStampedModel, UUIDModel
+from apps.core.models import TimeStampedModel, UUIDModel
 
 
 class UserManager(BaseUserManager):
